@@ -28,6 +28,25 @@ An issue may be in **In Review** only when:
 
 ---
 
+## CTO sole path
+
+The CTO may implement, review, QA, and close a ticket alone **only** when every guardrail below holds. No other role gets a sole path. This is the only exception to peer review and to "developers do not self-move to Done".
+
+Ordinary product-critical QA (QA or the CTO accepting after a normal review) is **not** this path.
+
+| Guardrail | Rule |
+|-----------|------|
+| Sensitive scope only | Security, secrets, payments and money movement, infra and credentials, legal and privacy. Not routine features. |
+| Declared up front | Issue comment **before work starts**: `CTO sole path: <reason>` |
+| CI still green | Lint and tests must pass. No skipped checks. |
+| QA evidence still posted | CTO uses the normal [PASS / FAIL template](../process/qa-pass-fail-comment-template.md) on the issue |
+| Second look after merge, where safe | Delivery Lead (or Jamal for security) reads the merged diff within **5 working days**. If disclosure is not safe, the CTO writes `No post-review: <reason>` on the issue. |
+| Visible | Delivery Lead lists sole-path tickets in weekly hygiene ([Delivery Lead Contract](./delivery-lead-contract.md)). If it becomes routine, revisit the rule. |
+
+Peer review is a written rule. This GitHub plan does not enforce branch protection on private repos, so the issue comment is what makes the path visible. A sole-path PR still links exactly one board issue. The CTO may merge it when CI is green; there is no second approving review.
+
+---
+
 ## Linking the issue (important)
 
 | Work type | PR keyword | Issue on merge |
@@ -78,10 +97,10 @@ Reviewers do **not** need to complete full product / acceptance QA. That happens
 Merge only when:
 
 1. Required CI checks are green (or an agreed exception is documented on the PR), and
-2. Review feedback is addressed (approve or explicit lead override), and
+2. Review feedback is addressed (approve or explicit lead override), unless the issue is on the CTO sole path (CI still required; no skipped checks), and
 3. The PR still links exactly one board issue.
 
-After merge for product work: the card moves to **QA**; the issue stays **open**. Developers do **not** close the issue or move it to **Done**.
+After merge for product work: the card moves to **QA**; the issue stays **open**. Developers do **not** close the issue or move it to **Done**, except the CTO on a declared sole path.
 
 ---
 
@@ -102,7 +121,7 @@ After merge for product work: the card moves to **QA**; the issue stays **open**
 - Confirm **Linked pull requests** filled after open (automation adds the Development link for `Refs` / `Related to`; sidebar connect is the fallback)
 - Respond to review comments promptly
 - Keep board status honest
-- After merge, leave the issue for QA — do not self-close product issues
+- After merge, leave the issue for QA — do not self-close product issues, except the CTO on a declared sole path
 
 ---
 
@@ -121,6 +140,7 @@ After merge for product work: the card moves to **QA**; the issue stays **open**
 - Cover review when no peer is available
 - After merge, ensure cards land in **QA** and are not left Done/closed early
 - Weekly hygiene: scan In Review and QA columns (including empty **Linked pull requests**)
+- Weekly hygiene lists CTO sole-path tickets and whether the post-merge second look happened within **5 working days** (Delivery Lead, or Jamal for security; `No post-review: <reason>` when disclosure is not safe)
 
 ---
 
@@ -153,4 +173,5 @@ After merge for product work: the card moves to **QA**; the issue stays **open**
 | Board shows the PR | Development link (automated for `Refs` / `Related to`) fills **Linked pull requests** |
 | Status matches reality | Open ready PR ↔ In Review |
 | QA or Lead/CTO closes after pass | Done means verified, not merely merged |
+| Sole path is narrow | CTO only; sensitive scope; `CTO sole path: <reason>` before work; CI green; QA template; second look within 5 working days |
 | Manual first | Required reviews / hard Closes bans come later |

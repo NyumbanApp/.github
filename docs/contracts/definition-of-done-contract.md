@@ -27,6 +27,7 @@ An issue may only be moved to **Done** when all applicable completion requiremen
 - **Product-critical project tasks:** **QA or the CTO** may perform acceptance and close after a pass. The Delivery Lead ensures work reaches QA correctly and routes fails back to **In Progress**.
 - **Non-critical project tasks:** when a **QA** role is staffed, **QA** performs acceptance against the acceptance criteria. After a pass, **QA or the Delivery Lead** may close (QA typically closes when they posted PASS). The Delivery Lead coordinates (routes into QA, fails back to In Progress).
 - **Fallback (QA unstaffed / unavailable):** the Delivery Lead coordinates QA — performing it or delegating to the assigned developer against the acceptance criteria — with CTO spot-checks. The Delivery Lead (or CTO) may close after pass.
+- **CTO sole path:** sensitive tickets only (security, secrets, payments and money movement, infra and credentials, legal and privacy). The CTO may self-QA and close after posting the normal PASS / FAIL template. Guardrails and comment formats are in the [In Review Contract](./in-review-contract.md). This is not the ordinary product-critical path.
 
 The QA seat is optional/operational; the pipeline must work without it.
 
@@ -42,7 +43,7 @@ At minimum:
 
 Pipeline order: `Backlog → Todo → In Progress → In Review → QA → Done`.
 
-On QA fail: move back to **In Progress** with an issue comment describing what failed; open a follow-up fix PR as needed. Developers do not self-move to **Done** after merge.
+On QA fail: move back to **In Progress** with an issue comment describing what failed; open a follow-up fix PR as needed. Developers do not self-move to **Done** after merge. **Exception — CTO sole path:** on a declared sensitive ticket the CTO may self-QA and close. The declaration (`CTO sole path: <reason>`) is made before work starts. If a post-merge second look is not safe, the CTO also writes `No post-review: <reason>`. Full guardrails: [In Review Contract](./in-review-contract.md).
 
 ---
 
@@ -91,6 +92,7 @@ Move an issue to **Done** only when you have:
 
 - **Product-critical:** **QA or the CTO** after they pass it.
 - **Otherwise:** **QA or the Delivery Lead** after a QA pass (QA typically closes when they posted PASS). After a documented QA skip, or when QA is unstaffed, the Delivery Lead (or CTO) closes.
+- **CTO sole path:** the **CTO**, after the PASS template, and only when `CTO sole path: <reason>` was commented before work started.
 
 Do not move to **Done** simply because development finished or the PR merged. Product PRs use `Refs #N` so merge does not auto-close.
 
@@ -123,7 +125,7 @@ Developers should:
 - Merge approved Pull Requests where applicable.
 - Keep issue status aligned with reality (In Progress → In Review; after merge the card is in **QA**).
 - Use `Refs #N` on product PRs so merge does not close the issue ([In Review Contract](./in-review-contract.md)).
-- **Do not** move work to **Done** after merge — developers do not self-close product issues. QA, the Delivery Lead, or the CTO closes after acceptance (or after a documented QA skip), per the QA split above.
+- **Do not** move work to **Done** after merge — developers do not self-close product issues. QA, the Delivery Lead, or the CTO closes after acceptance (or after a documented QA skip), per the QA split above. The only self-close is the CTO on a declared sole path.
 
 ---
 
@@ -149,11 +151,12 @@ Product-critical: QA or the CTO may pass and close. Non-critical: QA or the Deli
 - Route product-critical work to QA (or the CTO) for acceptance; QA or the CTO may pass and close.
 - Coordinate non-critical QA: when QA is staffed, ensure work reaches QA; QA or the Lead may close after pass. When QA is unstaffed, perform or delegate acceptance against AC and may close.
 - Return issues to the correct workflow stage if moved to **Done** prematurely.
-- Run weekly board hygiene so Status reflects reality (drain QA / close once Done — closer can be QA).
+- Run weekly board hygiene so Status reflects reality (drain QA / close once Done — closer can be QA). List CTO sole-path tickets and track the post-merge second look within **5 working days** (Jamal reads security diffs; `No post-review: <reason>` when disclosure is not safe). If sole path becomes routine, revisit the rule.
 
 **CTO** should:
 
 - May perform acceptance and close product-critical project tasks after a pass (QA may also pass and close these).
+- May implement, review, self-QA, and close alone only on the sole path in the [In Review Contract](./in-review-contract.md).
 - Spot-check non-critical QA as needed.
 - Set priority at intake; the Delivery Lead does not re-prioritize without the CTO.
 
@@ -191,3 +194,4 @@ Automation should support good engineering practice rather than replace it.
 | Merge approved code | Pull Request merged where applicable (`Refs #N` keeps issue open for QA) |
 | Ready for its intended outcome | Ready for publishing, release, deployment, implementation, operational use, or handover |
 | Status reflects reality | Done means genuinely complete; QA or Lead/CTO closes the issue after pass per the QA split |
+| Sole path is the only self-close | CTO only, on a declared sensitive ticket, with the QA template still posted |
