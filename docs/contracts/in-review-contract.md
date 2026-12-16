@@ -97,8 +97,15 @@ Reviewers do **not** need to complete full product / acceptance QA. That happens
 Merge only when:
 
 1. Required CI checks are green (or an agreed exception is documented on the PR), and
-2. Review feedback is addressed (approve or explicit lead override), unless the issue is on the CTO sole path (CI still required; no skipped checks), and
+2. Review feedback is addressed (approve or explicit lead override), and
 3. The PR still links exactly one board issue.
+
+**CTO sole-path PR** (issue has `CTO sole path: <reason>` commented before work started). Merge only when:
+
+1. **All required CI checks are green.** No skipped checks and no documented CI exception.
+2. The PR still links exactly one board issue.
+
+No second approving review is required. The CTO may merge.
 
 After merge for product work: the card moves to **QA**; the issue stays **open**. Developers do **not** close the issue or move it to **Done**, except the CTO on a declared sole path.
 

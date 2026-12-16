@@ -75,6 +75,14 @@ Depending on the task, this may include:
 | Ready for its intended outcome | Yes |
 | Outstanding release or delivery blocking issues | No |
 
+**CTO sole path:** the checklist above applies with three changes:
+
+| Requirement | Sole path |
+|-------------|-----------|
+| Pull Request approved | **Not required.** No second approving review |
+| Required CI checks | **All green, no skips**, no documented CI exception |
+| QA | **CTO posts QA PASS** on the issue (PASS / FAIL template). **No QA skip**, including for docs-only work |
+
 ---
 
 ## When to move to Done
@@ -87,6 +95,8 @@ Move an issue to **Done** only when you have:
 4. Updated any required documentation.
 5. Obtained any required approvals.
 6. Confirmed the completed work is ready for its intended outcome.
+
+On a **CTO sole path** ticket, steps 2, 3 and 5 change: the PR merges without a second approving review, with all required checks green and no skips, and the issue closes only after the CTO posts **QA PASS**. QA skip is not allowed.
 
 **Who moves QA → Done and closes the issue:**
 
