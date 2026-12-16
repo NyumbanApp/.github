@@ -10,6 +10,8 @@ Org-wide helpers for NyumbanApp GitHub Project boards. **Source of truth** — d
 | `admin` | Nyumban Admin Panel (#4) | https://github.com/orgs/NyumbanApp/projects/4 |
 | `webapp` | Nyumban WebApp (#5) | https://github.com/orgs/NyumbanApp/projects/5 |
 | `design` | Nyumban Design System (#11) | https://github.com/orgs/NyumbanApp/projects/11 |
+| `forum` | Nyumban Forum Web App (#9) | https://github.com/orgs/NyumbanApp/projects/9 |
+| `landing` | Nyumban Landing Web App (#10) | https://github.com/orgs/NyumbanApp/projects/10 |
 
 **Statuses:** `Backlog`, `Todo`, `In Progress`, `In Review`, `QA`, `Done`
 
@@ -38,7 +40,7 @@ These scripts do **not** enforce the [In Progress](https://github.com/NyumbanApp
 
 | Flag | Required | Values |
 |------|----------|--------|
-| `--board` | Yes | `mobile` \| `admin` \| `webapp` \| `design` |
+| `--board` | Yes | `mobile` \| `admin` \| `webapp` \| `design` \| `forum` \| `landing` |
 | `--type` | Yes | `Bug` \| `Feature` \| `Task` |
 | `--area` | Yes | See per-board areas below |
 | `--priority` | Yes | `Low` \| `Medium` \| `High` \| `Urgent` |
@@ -56,6 +58,8 @@ These scripts do **not** enforce the [In Progress](https://github.com/NyumbanApp
 | `admin` | `Admin Frontend`, `Admin Backend`, `Docs`, `Process` |
 | `webapp` | `Web Frontend`, `Backend`, `Docs`, `Process` |
 | `design` | `Platform`, `Tokens`, `Docs`, `Process` |
+| `forum` | `Forum Frontend`, `Forum Backend`, `Docs`, `Process` |
+| `landing` | `Landing Frontend`, `Docs`, `Process` |
 
 ### Labels (automatic)
 
