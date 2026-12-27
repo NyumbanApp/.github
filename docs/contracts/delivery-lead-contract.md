@@ -47,6 +47,8 @@ The Delivery Lead assigns each issue to the developer best suited by expertise, 
 
 The board reflects reality at all times. The Delivery Lead runs the weekly (~15 min) board hygiene: promote Backlog → Todo, drain QA, ensure every active card has assignee + Priority + Area, flag WIP-limit breaches, and close issues once Done (the closer can be QA).
 
+Weekly hygiene also lists **CTO sole-path** tickets and tracks the post-merge second look: the Delivery Lead (Jamal for security) reads the merged diff within **5 working days**. A `No post-review: <reason>` comment covers the case where disclosure is not safe. If sole path becomes routine, revisit the rule with the CTO. Guardrails: [In Review Contract](./in-review-contract.md).
+
 ### 6. QA coordination
 
 - **Product-critical project tasks:** **QA or the CTO** may perform acceptance and close after a pass. The Delivery Lead ensures work reaches QA correctly and routes fails back to In Progress. The Lead does not exclusively own product-critical sign-off.
@@ -66,6 +68,7 @@ QA acceptance rules follow the [Definition of Done Contract](./definition-of-don
 - Does **not** replace the **QA** role when that seat is staffed for day-to-day acceptance.
 - Does **not** re-prioritize work without the CTO. Priority is set by the CTO at intake.
 - Does **not** replace peer review. Code review is distributed via CODEOWNERS and branch protection; the Lead reviews only as a normal code owner, not as a dedicated reviewer.
+- Does **not** get a sole path. Only the CTO may implement, review, QA, and close alone, and only under the [In Review Contract](./in-review-contract.md) sole path.
 - Does **not** stop coding. This is a player-coach role, not a full-time management role.
 
 ---
