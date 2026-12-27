@@ -90,6 +90,8 @@ Reviewers (another developer when possible; lead is fine while the team is small
 
 Reviewers do **not** need to complete full product / acceptance QA. That happens in **QA** after merge.
 
+When review feedback requires changes on an open PR, the reviewer uses GitHub **Request changes** and the linked card stays **In Review** while the developer addresses the feedback. **Failed** is reserved for post-merge QA failures; review feedback does not move the card to Failed.
+
 ---
 
 ## When to merge
@@ -116,8 +118,10 @@ After merge for product work: the card moves to **QA**; the issue stays **open**
 | Outcome | Action |
 |---------|--------|
 | QA pass | **QA, Delivery Lead, or CTO** (per the [DoD](./definition-of-done-contract.md) split) moves to **Done** and **closes** the issue |
-| QA fail | Move to **In Progress**, comment what failed, open a fix PR (`Refs #N` again) |
+| QA fail | Comment what failed with the required QA evidence, then move the card from **QA** to **Failed** |
 | Docs/chore with `Closes #N` + QA skip comment | May already be closed; confirm Done hygiene |
+
+The recovery path is `QA → Failed → In Progress → In Review → QA`. When the developer picks up the Failed card under the [In Progress Contract](./in-progress-contract.md), they move it to **In Progress**, open a fix PR linked to the failed product issue with `Refs #N`, and move the card to **In Review** when that PR is ready for review. After the fix PR merges, the card returns to **QA**.
 
 ---
 

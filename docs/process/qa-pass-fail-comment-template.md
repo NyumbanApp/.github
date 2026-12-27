@@ -30,8 +30,10 @@ Steps:
 Expected: …
 Actual: …
 
-Evidence: <screenshot(s) pasted below> (optional)
+Evidence: <screenshot or short recording>
 ```
+
+After posting the FAIL details and evidence, move the card from **QA** to **Failed**.
 
 ---
 
