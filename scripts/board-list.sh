@@ -57,7 +57,7 @@ fi
 gh project item-list "$BOARD_NUMBER" --owner "$GH_OWNER" --limit 100 --format json \
 | jq -r --arg s "$FILTER_STATUS" '
   .items[]
-  | select($s == "" or .status == $s)
+  | select($s == "" or ((.status // "") | ascii_downcase) == ($s | ascii_downcase))
   | "\(.status // "?")\t\(.area // "?")\t\((.assignees // []) | join(",") // "?")\t#\(.content.number // "?")\t\(.content.title // .title)"
 ' | column -t -s $'\t'
 
