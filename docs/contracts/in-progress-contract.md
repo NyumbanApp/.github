@@ -18,10 +18,13 @@ This contract defines how we use the **In Progress** status on our GitHub projec
 
 **Per board:** Each developer may have **at most one** issue in **In Progress** where they are an assignee **and** the issue has **exactly one assignee** (a *sole-assignee* issue).
 
+Only sole-assignee cards currently in **In Progress** count toward this limit. Cards in **Failed** do **not** count toward the In Progress WIP limit.
+
 | Situation | Allowed? |
 |-----------|----------|
 | First sole-assignee issue moved to In Progress on a board | Yes |
 | Second sole-assignee issue In Progress on the **same** board | No — finish or park the current one first |
+| Sole-assignee card in Failed while another sole-assignee card is In Progress | Yes — Failed is outside the In Progress WIP limit |
 | Sole-assignee In Progress on Board A **and** sole-assignee In Progress on Board B | Yes — limits are **per board** |
 | Issue with **2+ assignees** (collaborative work) | Exempt — does **not** count toward anyone's WIP limit |
 
@@ -45,6 +48,39 @@ If you already have one sole-assignee issue In Progress on a board, you must do 
 
 - Open a pull request and move the current issue to **In Review**, or
 - Move the current issue back to **Todo** and leave an issue comment explaining why (blocked, reprioritized, etc.)
+
+---
+
+## Picking up a Failed card
+
+A card in **Failed** records a post-merge QA failure. It stays outside the In Progress WIP count until the developer picks it up. A developer with an assigned Failed card takes that card before selecting a new **Todo** card.
+
+### Ordinary pickup
+
+- If the developer has no sole-assignee card in **In Progress**, they move the Failed card to **In Progress** before selecting a new Todo.
+- If the developer already has a sole-assignee card in **In Progress**, the Failed card remains in Failed while the developer continues the current card.
+- When the current card reaches **In Review**, the developer moves the Failed card to **In Progress** before selecting a new Todo.
+
+This sequence keeps at most one sole-assignee card in In Progress.
+
+### Multiple Failed cards
+
+If a developer has more than one card in **Failed**, they pick them up in this order:
+
+1. **Priority first:** Urgent before High before Medium before Low (matching the board Priority field).
+2. **Oldest first within the same priority:** the card whose QA fail was recorded earliest goes before a later failure at the same priority.
+
+The Delivery Lead confirms the order during weekly hygiene if it is unclear.
+
+### Urgent/High interruption
+
+Only when the Failed card has **Urgent** or **High** priority may the Delivery Lead interrupt the developer's current sole-assignee work. The Delivery Lead must perform these steps in order:
+
+1. Comment on the current issue to explain the interruption.
+2. Move the current card from **In Progress** to **Todo**.
+3. Only then move the Failed card from **Failed** to **In Progress**.
+
+The order is mandatory so the interruption never creates two sole-assignee cards in In Progress.
 
 ---
 
