@@ -63,6 +63,15 @@ A card in **Failed** records a post-merge QA failure. It stays outside the In Pr
 
 This sequence keeps at most one sole-assignee card in In Progress.
 
+### Multiple Failed cards
+
+If a developer has more than one card in **Failed**, they pick them up in this order:
+
+1. **Priority first:** Urgent before High before Medium before Low (matching the board Priority field).
+2. **Oldest first within the same priority:** the card whose QA fail was recorded earliest goes before a later failure at the same priority.
+
+The Delivery Lead confirms the order during weekly hygiene if it is unclear.
+
 ### Urgent/High interruption
 
 Only when the Failed card has **Urgent** or **High** priority may the Delivery Lead interrupt the developer's current sole-assignee work. The Delivery Lead must perform these steps in order:

@@ -6,7 +6,7 @@ Copy into the **GitHub issue** comment when work is in **QA**. Test against the 
 
 - Test the **AC** — if it is not on the issue, it is out of scope or a new ticket.
 - On a CTO sole path ticket, the CTO uses this template unchanged (`## QA: PASS` / `## QA: FAIL`). The declaration is a separate comment, before work starts: `CTO sole path: <reason>`. See the [In Review Contract](../contracts/in-review-contract.md).
-- **FAIL** needs evidence (screenshot or short recording). Paste images (optional) into the comment.
+- **FAIL** requires evidence. A screenshot or short recording is preferred for UI failures. Logs, command output, or error traces are accepted for backend, CI, and security failures. Paste inline or attach to the comment.
 - **PASS** can stay short.
 - After **PASS**, QA **may** move to **Done** and close the issue (product-critical: QA or CTO).
 - Unclear AC → comment and ping the Delivery Lead; do not invent scope.
@@ -30,7 +30,7 @@ Steps:
 Expected: …
 Actual: …
 
-Evidence: <screenshot or short recording>
+Evidence: <screenshot, recording, logs, or command output>
 ```
 
 After posting the FAIL details and evidence, move the card from **QA** to **Failed**.
