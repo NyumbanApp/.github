@@ -7,7 +7,7 @@
 #     --issue 183 --status "In Review"
 #
 # Boards: mobile | admin | webapp | design | forum | landing
-# Status: Backlog | Todo | In Progress | In Review | QA | Done
+# Status: Backlog | Todo | In Progress | In Review | QA | Failed | Done
 #
 # Does not enforce In Progress WIP, In Review, or Definition of Done — follow those contracts manually.
 set -euo pipefail

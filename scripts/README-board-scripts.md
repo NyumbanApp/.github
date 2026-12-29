@@ -13,7 +13,7 @@ Org-wide helpers for NyumbanApp GitHub Project boards. **Source of truth** — d
 | `forum` | Nyumban Forum Web App (#9) | https://github.com/orgs/NyumbanApp/projects/9 |
 | `landing` | Nyumban Landing Web App (#10) | https://github.com/orgs/NyumbanApp/projects/10 |
 
-**Statuses:** `Backlog`, `Todo`, `In Progress`, `In Review`, `QA`, `Done`
+**Statuses:** `Backlog`, `Todo`, `In Progress`, `In Review`, `QA`, `Failed`, `Done`
 
 ## Setup
 
