@@ -6,7 +6,7 @@
 #   ./scripts/board-list.sh --board mobile --status Todo
 #
 # Boards: mobile | admin | webapp | design | forum | landing
-# Status: Backlog | Todo | In Progress | In Review | Done
+# Status: Backlog | Todo | In Progress | In Review | QA | Failed | Done
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

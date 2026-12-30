@@ -18,6 +18,7 @@ export STATUS_TODO="f75ad846"
 export STATUS_IN_PROGRESS="47fc9ee4"
 export STATUS_IN_REVIEW="abbdc9f9"
 export STATUS_QA="bec236af"
+export STATUS_FAILED="90d71339"
 export STATUS_DONE="98236657"
 
 
@@ -40,8 +41,9 @@ status_option_id() {
     "in review"|in-review) echo "$STATUS_IN_REVIEW" ;;
     qa) echo "$STATUS_QA" ;;
     done) echo "$STATUS_DONE" ;;
+    failed) echo "$STATUS_FAILED" ;;
     *)
-      echo "Unknown status: $1 (Backlog|Todo|In Progress|In Review|QA|Done)" >&2
+      echo "Unknown status: $1 (Backlog|Todo|In Progress|In Review|QA|Failed|Done)" >&2
       return 1
       ;;
   esac
